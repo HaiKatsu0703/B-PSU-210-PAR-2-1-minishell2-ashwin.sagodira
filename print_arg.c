@@ -33,9 +33,8 @@ char **split_arg(char *av)
             nbargs++;
             count = 0;
         }
-        else {
+        else
             count++;
-        }
     }
     char *newstr = malloc(sizeof(char) * count);
     int l = 0;

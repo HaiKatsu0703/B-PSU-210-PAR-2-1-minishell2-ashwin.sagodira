@@ -16,6 +16,7 @@ int my_strcmp(char const *s1, char const *s2)
 
         if (s1[z] > s2[z])
             return (s1[z] - s2[z]);
+        z++;
     }
     return 0;
 }

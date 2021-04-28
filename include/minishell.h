@@ -15,5 +15,7 @@
 #include "my.h"
 
 char **split_arg(char *av);
+int built_in(char **str);
+void cd(char *str);
 
 #endif

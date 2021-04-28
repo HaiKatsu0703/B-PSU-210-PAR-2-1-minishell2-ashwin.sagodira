@@ -6,7 +6,8 @@
 ##
 
 SRC	=	minishell.c	\
-		print_arg.c
+		print_arg.c	\
+		verification_built_in.c
 
 OBJ	=	$(SRC)
 

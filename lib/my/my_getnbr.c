@@ -6,7 +6,6 @@
 */
 
 #include <unistd.h>
-#include <criterion/criterion.h>
 
 void my_putchar_two(char c)
 {

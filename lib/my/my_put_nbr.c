@@ -5,7 +5,6 @@
 ** my_put_nbr
 */
 
-#include <criterion/criterion.h>
 #include <unistd.h>
 
 void my_putchar_three(char c)
