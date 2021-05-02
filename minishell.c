@@ -8,6 +8,42 @@
 #include "minishell.h"
 #include <stdio.h>
 
+char **test_split(char *line, int size)
+{
+    int count = 0;
+    char **str = malloc(sizeof(char *) * size + 1000);
+    int pos = 0;
+
+    for (int i = 0; i != 1; i++) {
+        for (pos; line[pos] == ' '; pos++);
+        for (pos; line[pos] != ';'; pos++);
+        char *new_str = malloc(sizeof(char) * pos);
+        for (int i = 0; i != pos; i++) {
+            new_str[i] = line[i];
+        }
+        str[count] = new_str;
+        //free(new_str);
+        count++;
+    }
+    return str;
+}
+
+void if_pipe(char *str, char **env)
+{
+    int count = 0;
+
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] = ';')
+            count++;
+    }
+    //char **test = test_split(str, count);
+    for (int i = 0; i != 1; i++) {
+        char *bjr = my_strcat(str[i], "/bin/");
+        //if ((execve(bjr, test[i], env) < 0))
+        //        perror(str[0]);
+    }
+}
+
 void error_handling(pid_t child)
 {
     if (child < 0) {
@@ -39,19 +75,22 @@ int main(int ac, char **av, char **env)
     char *line;
     size_t len = 0;
     ssize_t nread;
-    int ret = 0;
     pid_t parent = getpid();
+    int i = 0;
 
     while (1) {
         my_putstr("$> ");
-        if (read > 0 && line[nread - 1] == '\n')
-            return 84;
+        for (int j = 0; j != i; j++)
+            if (nread > 0 && line[nread - 1] == '\n')
+                return 84;
         if (nread = getline(&line, &len, stdin) == -1) {
             my_putchar('\n');
             exit(0);
         }
         line[my_strlen(line) - 1] = '\0';
+        //if_pipe(line, env);
         minishell(nread, line, env);
+        i++;
     }
     return 0;
 }
