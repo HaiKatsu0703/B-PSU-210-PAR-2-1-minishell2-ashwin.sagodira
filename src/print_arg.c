@@ -9,22 +9,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int pos_after_space(char *av, int pos)
+{
+    for (int i = 0; av[i] != '\0'; i++)
+        if (av[i] == ' ')
+            pos++;
+    return pos;
+}
+
 char **split_arg(char *av)
 {
     int j = 1;
+    int l = 0;
     int count = 0;
     int nbargs = 0;
-    int len  = my_strlen(av);
+    char **str = NULL;
+    char *newstr = NULL;
+    char *new_str = NULL;
 
-    for (int i = 0; av[i] != '\0'; i++)
-        if (av[i] == ' ')
-            j++;
-    char **str = malloc(sizeof(char *) * j + 1);
-
+    j = pos_after_space(av, j);
+    str = malloc(sizeof(char *) * j + 1);
     for (int i = 0; av[i] != '\0'; i++) {
         if (av[i] == ' ') {
-            char *newstr = malloc(sizeof(char) * count);
-            int l = 0;
+            newstr = malloc(sizeof(char) * count);
             for (int k = i - count; k < i; k++) {
                 newstr[l] = av[k];
                 l++;
@@ -36,17 +43,15 @@ char **split_arg(char *av)
         else
             count++;
     }
-    char *newstr = malloc(sizeof(char) * count);
-    int l = 0;
-    for (int k = len - count; k < len; k++) {
-        newstr[l] = av[k];
+    l = 0;
+    new_str = malloc(sizeof(char) * count);
+    for (int k = my_strlen(av) - count; k < my_strlen(av); k++) {
+        new_str[l] = av[k];
         l++;
     }
-    str[nbargs] = newstr;
-    //str[nbargs + 1] = '\0';
+    str[nbargs] = new_str;
     return str;
 }
-
 
 void print_arg(char **arg)
 {

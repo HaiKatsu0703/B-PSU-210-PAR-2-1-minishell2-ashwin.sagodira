@@ -14,8 +14,13 @@
 #include <unistd.h>
 #include "my.h"
 
+void mysh_loop(char **env);
+void minishell(size_t nread, char *line, char **env);
 char **split_arg(char *av);
-int built_in(char **str);
-void cd(char *str);
+int check_built_in(char **str);
+void built_in(char **str, char **env);
+void built_in_cd(char *str);
+void built_in_exit(char *str);
+void print_env(char *str, char **env);
 
 #endif

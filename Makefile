@@ -5,9 +5,10 @@
 ## task01
 ##
 
-SRC	=	minishell.c	\
-		print_arg.c	\
-		verification_built_in.c
+SRC	=	main.c	\
+		src/minishell.c	\
+		src/print_arg.c	\
+		src/verification_built_in.c
 
 OBJ	=	$(SRC)
 
