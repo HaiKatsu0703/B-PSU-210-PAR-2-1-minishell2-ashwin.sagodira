@@ -6,6 +6,7 @@
 */
 
 #include <stdlib.h>
+#include <stdio.h>
 
 static int my_strlen(char const *str)
 {
@@ -25,12 +26,13 @@ char **parse_str_twa(char *line, char parser, int count)
     int mlc_size = 0;
 
     str = malloc(sizeof(char *) * my_strlen(line));
-    for (int j = 0; j < count; j++) {
+    for (int j = 0; j != count; j++) {
         for (; line[last] == ' '; last++);
-        for (; line[last] != parser; mlc_size++, last++);
+        for (; line[last] != parser && line[last] != '\0'; mlc_size++, last++);
         new_str = malloc(sizeof(char) * mlc_size);
         for (int o = 0; o <= mlc_size - 1; o++)
             new_str[o] = line[last - mlc_size + o];
+        str[pos] = '\0';
         str[pos] = new_str;
         pos++;
         mlc_size = 0;

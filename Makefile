@@ -6,6 +6,7 @@
 ##
 
 SRC	=	main.c	\
+		src/environement.c	\
 		src/str_to_word_array.c	\
 		src/minishell.c	\
 		src/print_arg.c	\
@@ -13,7 +14,7 @@ SRC	=	main.c	\
 
 OBJ = $(SRC:.c=.o)
 
-CFLAGS += -Werror -Wextra -I./include
+CFLAGS += -Werror -Wextra -I./include -g
 
 LIB	=	-L./lib/my -lmy
 
