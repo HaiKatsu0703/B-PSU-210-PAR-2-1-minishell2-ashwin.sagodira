@@ -14,6 +14,13 @@
 #include <unistd.h>
 #include "my.h"
 
+typedef struct minishell_s {
+    char **path;
+    int pos_x;
+    int pos_y;
+    int count;
+}minishell_t;
+
 void mysh_loop(char **env);
 void minishell(size_t nread, char *line, char **env);
 char **split_arg(char *av);

@@ -2,36 +2,35 @@
 ## EPITECH PROJECT, 2020
 ## makefile
 ## File description:
-## task01
+## makefile
 ##
 
 SRC	=	main.c	\
+		src/str_to_word_array.c	\
 		src/minishell.c	\
 		src/print_arg.c	\
 		src/verification_built_in.c
 
-OBJ	=	$(SRC)
+OBJ = $(SRC:.c=.o)
+
+CFLAGS += -Werror -Wextra -I./include
+
+LIB	=	-L./lib/my -lmy
 
 NAME = mysh
 
-$(NAME):
-	gcc -o $(NAME) $(SRC) -I include/ -L lib/my/ -lmy -g
+$(NAME):	$(OBJ)
+		make -C lib/my
+		gcc -o $(NAME) $(OBJ) $(LIB)
 
-
-all:	makelib
-
-makelib:
-	make -C lib/my
+all:	$(NAME)
 
 clean:
-	rm $(NAME)
-	rm -f *.o
-	rm -f *.c~
-	rm -f *.~
-	rm -f *.h~
-	rm -f *.gcno
-	rm -f *.gcda
+	rm -f $(OBJ)
 
 fclean: clean
+	rm -f $(NAME)
 
-re: fclean $(NAME)
+re:	fclean all
+
+.PHONY: all clean fclean re
