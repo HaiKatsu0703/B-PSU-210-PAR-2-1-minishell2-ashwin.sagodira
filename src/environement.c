@@ -50,3 +50,29 @@ void recup_env(char **env, minishell_t *mysh)
     for (int i = 0; mysh->path[i] != NULL; i++)
         mysh->path[i] = my_strcat("/", mysh->path[i]);
 }
+
+void add_env(char *str, char **env, int pos_y)
+{
+    char *line = NULL;
+
+    line = malloc(sizeof(char) * my_strlen(str) + my_strlen(env[pos_y]));
+    for (int i = 0; i != my_strlen(str) + my_strlen(env[pos_y]); i++)
+        line[i] = env[pos_y][i];
+    line = my_strcat(str, line);
+    env[pos_y] = line;
+}
+
+void cd_env(char *str, char **env)
+{
+    int pos_y = 0;
+    
+    for (int y; env[y] != NULL; y++) {
+        for (int i = 0; i < 3; i++) {
+            if (env[y][i] == 'P' && env[y][i + 1] == 'W' && env[y][i + 2] 
+            == 'D')
+                pos_y = y;
+        }   
+    }
+    if (str[0] != '.' && str[1] != '.' && str[2] != '/')
+        add_env(str, env, pos_y);
+}

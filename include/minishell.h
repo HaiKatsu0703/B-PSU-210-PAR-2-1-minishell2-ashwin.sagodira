@@ -17,6 +17,7 @@
 
 typedef struct minishell_s {
     char **path;
+    char **env;
     int pos_x;
     int pos_y;
     int count;
@@ -24,6 +25,7 @@ typedef struct minishell_s {
 }minishell_t;
 
 void recup_env(char **env, minishell_t *mysh);
+void cd_env(char *str, char **env);
 void mysh_loop(char **env);
 void minishell(size_t nread, char *line, char **env, minishell_t *mysh);
 char **split_arg(char *av);

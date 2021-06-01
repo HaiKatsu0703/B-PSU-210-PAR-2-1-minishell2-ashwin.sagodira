@@ -35,7 +35,6 @@ void minishell(size_t nread, char *line, char **env, minishell_t *mysh)
         check_built_in(str) == 0 ? built_in(str, env) : 0;
         my_putstr(str[0]);
         my_putstr(" :command not found\n");
-        exit(0);
     }
     waitpid(child, &pid_status, WUNTRACED);
 }

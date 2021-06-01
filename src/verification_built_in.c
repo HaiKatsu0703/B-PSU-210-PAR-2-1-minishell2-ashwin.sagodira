@@ -21,7 +21,7 @@ int check_built_in(char **str)
 
 void built_in(char **str, char **env)
 {
-    my_strcmp(str[0], "cd") == 0 ? built_in_cd(str[1]) : 0;
+    my_strcmp(str[0], "cd") == 0 ? cd_env(str[1], env) : 0;
     my_strcmp(str[0], "exit") == 0 ? exit(0) : 0;
     my_strcmp(str[0], "env") == 0 ? print_env(str[1], env) : 0;
 }
