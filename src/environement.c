@@ -7,72 +7,50 @@
 
 #include "minishell.h"
 
-void find_path_position(char **env, minishell_t *mysh)
+void fill_env(char **env, minishell_t *mysh)
 {
-    int pos_x = 0;
-    int pos_y = 0;
-
-    for (pos_y = 0; mysh->pos_x == 0; pos_y++)
-        for (pos_x = 0; pos_x < 5; pos_x++)
-            if (env[pos_y][pos_x] == 'P' && env[pos_y][pos_x + 1] == 'A' &&
-             env[pos_y][pos_x + 2] == 'T' && env[pos_y][pos_x + 3] == 'H') {
-                mysh->pos_x = pos_x + 5;
-                mysh->pos_y = pos_y;
-            }
+    char *line = NULL;
+    int count = 0;
+    int i = 0;
+    
+    mysh->env = malloc(sizeof(char *) * mysh->count);
+    for (int y = 0; y != mysh->count; y++) {
+        line = malloc(sizeof(char) * my_strlen(env[y]) + 1);
+        for (i = 0; i != my_strlen(env[y]); i++)
+            line[i] = env[y][i];
+        line[i] = '\0';
+        mysh->env[count] = line;
+        count++;
+        i = 0;
+    }
 }
 
-void init_mysh(minishell_t *mysh)
+void init_mysh(minishell_t *mysh, char **env)
 {
+    int pos = 0;
+    char *line = NULL;
+
     mysh->pos_x = 0;
     mysh->pos_y = 0;
     mysh->count = 0;
-    mysh->path = malloc(sizeof(char *) * 12);
     mysh->exit = 0;
+    mysh->number_2point = 0;
+    mysh->path = NULL;
+    mysh->env = NULL;
+    for (int i = 0; env[i] != NULL; i++)
+        for (int y = 0; y != my_strlen(env[i]); y++)      
+            mysh->count = i;
+    fill_env(env, mysh);
 }
 
-void recup_env(char **env, minishell_t *mysh)
-{
-    char *line = NULL;
-    int pos = 0;
-    int len = 0;
-
-    init_mysh(mysh);
-    find_path_position(env, mysh);
-    len = my_strlen(env[mysh->pos_y]);
-    line = malloc(sizeof(char) * my_strlen(env[mysh->pos_y]) - 4);
-    for (int i = 5; i != len; i++, pos++)
-        line[pos] = env[mysh->pos_y][i];
-    line[pos] = '\0';
-    for (int i = 0; line[i] != '\0'; i++)
-        if (line[i] == ':')
-            mysh->count++;
-    mysh->path = str_to_word_array(line, ':');
-    for (int i = 0; mysh->path[i] != NULL; i++)
-        mysh->path[i] = my_strcat("/", mysh->path[i]);
-}
-
-void add_env(char *str, char **env, int pos_y)
-{
-    char *line = NULL;
-
-    line = malloc(sizeof(char) * my_strlen(str) + my_strlen(env[pos_y]));
-    for (int i = 0; i != my_strlen(str) + my_strlen(env[pos_y]); i++)
-        line[i] = env[pos_y][i];
-    line = my_strcat(str, line);
-    env[pos_y] = line;
-}
-
-void cd_env(char *str, char **env)
+void cd_env(char *str, minishell_t *mysh)
 {
     int pos_y = 0;
-    
-    for (int y; env[y] != NULL; y++) {
-        for (int i = 0; i < 3; i++) {
-            if (env[y][i] == 'P' && env[y][i + 1] == 'W' && env[y][i + 2] 
-            == 'D')
-                pos_y = y;
-        }   
-    }
-    if (str[0] != '.' && str[1] != '.' && str[2] != '/')
-        add_env(str, env, pos_y);
+    for (int i = 0; i != mysh->count; i++)  
+        for (int y = 0; y < 5; y++)
+            if (mysh->env[i][y] == 'P' && mysh->env[i][y + 1] == 'W')
+                pos_y = i;  
+    if (my_strncmp(str, "../", 3) != 0)
+        set_env(str, mysh, pos_y);
+    built_in_cd(str);
 }

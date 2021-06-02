@@ -11,21 +11,18 @@ static int my_strlen(char const *str)
 {
     int i = 0;
 
-    while (str[i] != '\0') {
-        i++;
-    }
+    for (; str[i] != '\0'; i++);
     return i;
 }
 
-char *my_strcat(char *dest , char  const *src)
+char *my_strcat(char *dest, char const *src)
 {
     int size = my_strlen(dest) + my_strlen(src);
     char *str = malloc(sizeof(char) * (size) + 1);
     int i = 0;
 
-    for (; src[i] != '\0'; i++) {
+    for (; src[i] != '\0'; i++)
         str[i] = src[i];
-    }
     for (int j = 0; dest[j] != '\0'; j++) {
         str[i] = dest[j];
         i++;

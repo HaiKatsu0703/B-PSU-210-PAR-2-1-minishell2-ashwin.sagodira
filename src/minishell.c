@@ -15,27 +15,39 @@ void error_handling(pid_t child)
     }
 }
 
-void minishell(size_t nread, char *line, char **env, minishell_t *mysh)
+void load_execve(char *line_path, char **str, char **env)
 {
-    int pid_status = 0;
+    if ((execve(line_path, str, env) == -1))
+        perror(line_path);
+}
+
+void check_action(pid_t child, char *line, minishell_t *mysh, char **env)
+{
     char **str = NULL;
     char *line_path = NULL;
-    pid_t child = fork();
-    int exit_status = 0;
 
-    error_handling(child);
-    if (child == 0) {
-        str = split_arg(line);
-        for (int i = 0; mysh->path[i] != NULL; i++) {
-            line_path = my_strcat(str[0], mysh->path[i]);
-            if ((execve(line_path, str, env) >= 0)) {
-                return;
-            }
-        }
-        check_built_in(str) == 0 ? built_in(str, env) : 0;
-        my_putstr(str[0]);
-        my_putstr(" :command not found\n");
+    str = str_to_word_array(line, ' ');
+    if (check_built_in(str) == 0) {
+        built_in(str, mysh);
+        return;
     }
+    if (my_strncmp(str[0], "./", 2) == 0)
+        return;
+    if (my_strncmp(str[0], "/bin/", 5) != 0)
+        line_path = my_strcat(str[0], "/bin/");
+    else
+        line_path = str[0];
+    load_execve(line_path, str, env);
+}
+
+void minishell(char *line, minishell_t *mysh, char **env)
+{
+    int pid_status = 0;
+    pid_t child = fork();
+
+    //error_handling(child);
+    if (child == 0)
+        check_action(child, line, mysh, env);
     waitpid(child, &pid_status, WUNTRACED);
 }
 
@@ -45,21 +57,13 @@ void mysh_loop(char **env)
     char *line = NULL;
     int i = 0;
     size_t len = 0;
-    ssize_t nread = 0;
     pid_t parent = getpid();
 
-    recup_env(env, &mysh);
-    while (1) {
-        my_putstr("$> ");
-        for (int j = 0; j != i; j++)
-            if (nread > 0 && line[nread - 1] == '\n')
-                exit(84);
-        if (nread = getline(&line, &len, stdin) == -1) {
-            my_putchar('\n');
-            exit(0);
-        }
+    recup_path_env(env, &mysh);
+    my_putstr("$> ");
+    while (getline(&line, &len, stdin) > 0) {
         line[my_strlen(line) - 1] = '\0';
-        minishell(nread, line, env, &mysh);
-        i++;
+        minishell(line, &mysh, env);
+        my_putstr("$> ");
     }
 }

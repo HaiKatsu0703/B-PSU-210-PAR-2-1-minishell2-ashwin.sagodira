@@ -7,6 +7,8 @@
 
 SRC	=	main.c	\
 		src/environement.c	\
+		src/setenv.c	\
+		src/path_env.c	\
 		src/str_to_word_array.c	\
 		src/minishell.c	\
 		src/print_arg.c	\
