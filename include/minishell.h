@@ -26,17 +26,19 @@ typedef struct minishell_s {
 }minishell_t;
 
 void recup_path_env(char **env, minishell_t *mysh);
-void set_env(char *str, minishell_t *mysh, int pos_y);
+void fill_new_env(char **env, minishell_t *mysh);
+void load_execve(char *line_path, char **str, char **env);
+void set_env(char *str, minishell_t *mysh);
 void fill_env(char **env, minishell_t *mysh);
 void init_mysh(minishell_t *mysh, char **env);
 void cd_env(char *str, minishell_t *mysh);
+void change_pwd(char *str, minishell_t *mysh, int pos_y, int status);
 void mysh_loop(char **env);
 void minishell(char *line, minishell_t *mysh);
-char **split_arg(char *av);
 int check_built_in(char **str);
 void built_in(char **str, minishell_t *mysh);
 void built_in_cd(char *str);
 void built_in_exit(char *str);
-void print_env(char *str, minishell_t *mysh);
+void print_env(minishell_t *mysh);
 
 #endif

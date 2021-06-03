@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2020
 ** minishell
 ** File description:
-** path_env 
+** path_env
 */
 
 #include "minishell.h"

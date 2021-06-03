@@ -23,7 +23,7 @@ void built_in(char **str, minishell_t *mysh)
 {
     my_strcmp(str[0], "cd") == 0 ? cd_env(str[1], mysh) : 0;
     my_strcmp(str[0], "exit") == 0 ? exit(0) : 0;
-    my_strcmp(str[0], "env") == 0 ? print_env(str[1], mysh) : 0;
+    my_strcmp(str[0], "env") == 0 ? print_env(mysh) : 0;
 }
 
 void built_in_cd(char *str)
@@ -32,10 +32,10 @@ void built_in_cd(char *str)
         perror("chdir()");
 }
 
-void print_env(char *str, minishell_t *mysh)
+void print_env(minishell_t *mysh)
 {
     for (int i = 0; mysh->env[i] != NULL; i++) {
-            my_putstr(mysh->env[i]);
-            my_putstr("\n");
-        }
+        my_putstr(mysh->env[i]);
+        my_putstr("\n");
+    }
 }

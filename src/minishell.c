@@ -15,12 +15,6 @@ void error_handling(pid_t child)
     }
 }
 
-void load_execve(char *line_path, char **str, char **env)
-{
-    if ((execve(line_path, str, env) == -1))
-        perror(line_path);
-}
-
 void check_action(pid_t child, char *line, minishell_t *mysh)
 {
     char **str = NULL;
@@ -45,7 +39,7 @@ void minishell(char *line, minishell_t *mysh)
     int pid_status = 0;
     pid_t child = fork();
 
-    //error_handling(child);
+    error_handling(child);
     if (child == 0)
         check_action(child, line, mysh);
     waitpid(child, &pid_status, WUNTRACED);
