@@ -13,7 +13,7 @@ void fill_env(char **env, minishell_t *mysh)
     int count = 0;
     int i = 0;
     
-    mysh->env = malloc(sizeof(char *) * mysh->count);
+    mysh->env = malloc(sizeof(char *) * mysh->count + 1);
     for (int y = 0; y != mysh->count; y++) {
         line = malloc(sizeof(char) * my_strlen(env[y]) + 1);
         for (i = 0; i != my_strlen(env[y]); i++)
@@ -23,6 +23,7 @@ void fill_env(char **env, minishell_t *mysh)
         count++;
         i = 0;
     }
+    mysh->env[mysh->count + 1] = "\0";
 }
 
 void init_mysh(minishell_t *mysh, char **env)
@@ -50,7 +51,7 @@ void cd_env(char *str, minishell_t *mysh)
         for (int y = 0; y < 5; y++)
             if (mysh->env[i][y] == 'P' && mysh->env[i][y + 1] == 'W')
                 pos_y = i;  
-    if (my_strncmp(str, "../", 3) != 0)
-        set_env(str, mysh, pos_y);
+    //if (my_strncmp(str, "../", 3) != 0)
+    //    set_env(str, mysh, pos_y);
     built_in_cd(str);
 }

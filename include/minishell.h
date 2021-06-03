@@ -31,7 +31,7 @@ void fill_env(char **env, minishell_t *mysh);
 void init_mysh(minishell_t *mysh, char **env);
 void cd_env(char *str, minishell_t *mysh);
 void mysh_loop(char **env);
-void minishell(char *line, minishell_t *mysh, char **env);
+void minishell(char *line, minishell_t *mysh);
 char **split_arg(char *av);
 int check_built_in(char **str);
 void built_in(char **str, minishell_t *mysh);
