@@ -36,6 +36,6 @@ void recup_path_env(char **env, minishell_t *mysh)
             mysh->number_2point++;
     mysh->path = malloc(sizeof(char *) * mysh->number_2point + 1);
     mysh->path = str_to_word_array(line, ':');
-    for (int i = 0; i != mysh->number_2point; i++)
+    for (int i = 0; i < mysh->number_2point; i++)
         mysh->path[i] = my_strcat("/", mysh->path[i]);
 }

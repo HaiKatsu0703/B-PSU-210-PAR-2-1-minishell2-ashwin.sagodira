@@ -23,7 +23,7 @@ void fill_env(char **env, minishell_t *mysh)
         count++;
         i = 0;
     }
-    mysh->env[mysh->count + 1] = "\0";
+    //mysh->env[mysh->count + 2] = "\0";
 }
 
 void init_mysh(minishell_t *mysh, char **env)

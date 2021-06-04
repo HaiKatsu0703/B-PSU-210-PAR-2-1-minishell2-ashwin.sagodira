@@ -19,6 +19,8 @@ void check_action(pid_t child, char *line, minishell_t *mysh)
 {
     char **str = NULL;
     char *line_path = NULL;
+    int res = 1;
+    int i = 0;
 
     str = str_to_word_array(line, ' ');
     if (check_built_in(str) == 0) {
@@ -31,6 +33,8 @@ void check_action(pid_t child, char *line, minishell_t *mysh)
         line_path = my_strcat(str[0], "/bin/");
     else
         line_path = str[0];
+    //for (i = 0; i != 11 || res == 0; i++)
+    //    res = access(mysh->path[i], X_OK);
     load_execve(line_path, str, mysh->env);
 }
 

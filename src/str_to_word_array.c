@@ -32,7 +32,7 @@ char **parse_str_twa(char *line, char parser, int count)
         new_str = malloc(sizeof(char) * mlc_size + 1);
         for (int o = 0; o <= mlc_size - 1; o++)
             new_str[o] = line[last - mlc_size + o];
-        str[pos] = '\0';
+        new_str[mlc_size] = '\0';
         str[pos] = new_str;
         pos++;
         mlc_size = 0;
