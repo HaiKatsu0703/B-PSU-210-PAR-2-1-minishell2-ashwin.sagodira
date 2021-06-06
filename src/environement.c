@@ -23,14 +23,11 @@ void fill_env(char **env, minishell_t *mysh)
         count++;
         i = 0;
     }
-    //mysh->env[mysh->count + 2] = "\0";
+    free(line);
 }
 
 void init_mysh(minishell_t *mysh, char **env)
 {
-    int pos = 0;
-    char *line = NULL;
-
     mysh->pos_x = 0;
     mysh->pos_y = 0;
     mysh->count = 0;

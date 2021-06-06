@@ -26,7 +26,7 @@ int my_strlen_ncat(char const *str)
 char *my_strncat(char *dest , char const *src , int nb)
 {
     int dest_length = my_strlen_ncat(dest);
-    int z = 0;;
+    int z = 0;
 
     while ((z < nb) && (src[z] != '\0')) {
         dest[dest_length + z] = src[z];
